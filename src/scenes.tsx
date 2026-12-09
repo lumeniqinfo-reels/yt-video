@@ -14,8 +14,6 @@ const body = (size: number, color: string = C.white): React.CSSProperties => ({f
 export const S01: React.FC<P> = ({f}) => (
   <>
     <Prop3D name="coin" size={330} x={960} y={880} f={f} start={30} />
-    <Prop3D name="dollar" size={280} x={420} y={880} f={f} start={40} offset={24} />
-    <Prop3D name="coin" size={250} x={1500} y={880} f={f} start={50} offset={40} />
     <Abs x={0} y={170} w={1920}>
       <Kicker words={['WHY', 'IS', 'EVERYTHING']} f={f} start={18} size={140} />
       <div style={{height: 14}} />
@@ -32,10 +30,6 @@ export const S01: React.FC<P> = ({f}) => (
     </Abs>
     <PopSticker name="1f4b8" size={200} x={120} y={330} f={f} start={8} rot={-10} />
     <PopSticker name="1f62c" size={190} x={1800} y={330} f={f} start={14} rot={8} />
-    <PopSticker name="1f6d2" size={190} x={250} y={640} f={f} start={cue('s01', 'Groceries', 3)} />
-    <PopSticker name="1f3e0" size={190} x={1680} y={640} f={f} start={cue('s01', 'rent', 3.6)} />
-    <PopSticker name="26a1" size={150} x={560} y={760} f={f} start={cue('s01', 'gas', 4)} />
-    <PopSticker name="1f697" size={150} x={1360} y={760} f={f} start={cue('s01', 'doctor', 4.4)} />
   </>
 );
 
@@ -46,7 +40,6 @@ export const S02: React.FC<P> = ({f}) => {
   return (
     <>
       <Abs x={110} y={110} w={800}><Pop f={f} start={8} from="left"><Chip color={C.blue}>GALLUP · MOST IMPORTANT FINANCIAL PROBLEM</Chip></Pop></Abs>
-      <Prop3D name="coin" size={260} x={1700} y={420} f={f} start={20} />
       <Abs x={150} y={220}>
         <Pop f={f} start={14}>
           <Ring pct={31} f={f} start={c31} size={520} color={C.gold} stroke={56} dur={80}>
@@ -73,7 +66,6 @@ export const S02: React.FC<P> = ({f}) => {
       <Abs x={780} y={700} w={1000}><Pop f={f} start={c5 + 60} from="up" style={big(48, C.gold)}>5 YEARS IN A ROW</Pop></Abs>
       <Abs x={110} y={790}><Src f={f}>Gallup, Apr 28 2026 · survey Apr 1–15 · 1,001 adults</Src></Abs>
       <PopSticker name="1f4c8" size={190} x={1700} y={170} f={f} start={22} rot={8} />
-      <PopSticker name="1f525" size={150} x={1000} y={760} f={f} start={c5} />
     </>
   );
 };
@@ -115,7 +107,6 @@ export const S03: React.FC<P> = ({f}) => {
       </Abs>
       <Abs x={110} y={810}><Src f={f}>Gallup, Apr 2026</Src></Abs>
       <PopSticker name="26a1" size={230} x={1560} y={700} f={f} start={cE} rot={10} />
-      <PopSticker name="1f3e0" size={140} x={1130} y={170} f={f} start={cue('s03', 'It now ties', 8)} />
     </>
   );
 };
@@ -127,7 +118,6 @@ export const S04: React.FC<P> = ({f}) => {
   return (
     <>
       <Abs x={0} y={120} w={1920} style={{textAlign: 'center'}}><Pop f={f} start={8} from="up" style={body(46, C.dim)}>AMERICANS SAY THEIR FINANCES ARE…</Pop></Abs>
-      <Prop3D name="arrow" size={300} x={300} y={640} f={f} start={c55} flip />
       <Prop3D name="arrow" size={300} x={1620} y={640} f={f} start={c55 + 10} flip offset={36} />
       <Abs x={0} y={190} w={1920} style={{textAlign: 'center'}}>
         <Counter to={55} f={f} start={c55} dur={70} suffix="%" style={big(420, C.red)} />
@@ -139,7 +129,6 @@ export const S04: React.FC<P> = ({f}) => {
         <Pop f={f} start={cG}><Chip color={C.purple} style={{color: '#fff'}}>ONLY MATCH: GREAT RECESSION</Chip></Pop>
       </Abs>
       <PopSticker name="1f4c9" size={260} x={250} y={400} f={f} start={c55} rot={-6} />
-      <PopSticker name="1f622" size={230} x={1680} y={400} f={f} start={c55 + 14} rot={6} />
       <Abs x={110} y={830}><Src f={f}>Gallup, Apr 2026 · 55% vs 53% last year, 47% in 2024</Src></Abs>
     </>
   );
@@ -212,7 +201,6 @@ export const S05: React.FC<P> = ({f}) => {
         </Pop>
       </Abs>
       <Abs x={110} y={830}><Src f={f}>Gallup, Apr 2026</Src></Abs>
-      <PopSticker name="1f914" size={170} x={1030} y={150} f={f} start={cue('s05', 'wasnt inflation', 4)} />
     </>
   );
 };
@@ -245,7 +233,6 @@ export const S06: React.FC<P> = ({f}) => {
       </Abs>
       <Abs x={110} y={810}><Src f={f}>Pew Research, Oct 14 2026 · surveys Jul 20–Aug 30</Src></Abs>
       <PopSticker name="1f631" size={170} x={900} y={180} f={f} start={c44} rot={-8} />
-      <PopSticker name="1f4a1" size={130} x={780} y={760} f={f} start={cue('s06', 'simple question', 5)} />
     </>
   );
 };
@@ -324,7 +311,6 @@ export const S09: React.FC<P> = ({f}) => {
   return (
     <>
       <Abs x={110} y={105}><Pop f={f} start={6} from="left"><Chip color={C.purple} style={{color: '#fff'}}>THE REAL PROBLEM: THE CUSHION</Chip></Pop></Abs>
-      <Prop3D name="coin" size={200} x={1760} y={150} f={f} start={14} />
       {tiles.map((t, i) => <Ghost key={'g' + i} f={f} start={10 + i * 4} x={110 + (i % 2) * 870} y={200 + Math.floor(i / 2) * 310} w={830} h={280} r={36} />)}
       {tiles.map((t, i) => (
         <Abs key={i} x={110 + (i % 2) * 870} y={200 + Math.floor(i / 2) * 310} w={830} h={280}>
@@ -433,8 +419,6 @@ export const S12: React.FC<P> = ({f}) => {
 export const S13: React.FC<P> = ({f}) => (
   <>
     <Prop3D name="coin" size={300} x={960} y={900} f={f} start={40} />
-    <Prop3D name="dollar" size={260} x={1480} y={900} f={f} start={50} offset={20} />
-    <Prop3D name="dollar" size={260} x={440} y={900} f={f} start={50} offset={50} />
     <Abs x={0} y={110} w={1920}>
       <Kicker words={['PRICES', 'MAY', 'NOT', 'FALL', 'BACK.']} f={f} start={14} size={96} />
       <div style={{height: 10}} />
@@ -454,7 +438,6 @@ export const S13: React.FC<P> = ({f}) => (
       <Pop f={f} start={cue('s13', 'Sources', 9)} from="up" style={body(36, C.dim)}>SOURCES: GALLUP (APR 28, 2026) · PEW RESEARCH CENTER (OCT 14, 2026)</Pop>
     </Abs>
     <PopSticker name="1f389" size={200} x={190} y={650} f={f} start={cue('s13', 'subscribe', 5)} />
-    <PopSticker name="1f64f" size={180} x={1730} y={650} f={f} start={cue('s13', 'comments', 7)} />
   </>
 );
 

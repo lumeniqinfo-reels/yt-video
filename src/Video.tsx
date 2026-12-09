@@ -23,9 +23,9 @@ function camAt(frame: number) {
   const dir = b.y >= a.y ? 1 : -1;
   const s = Math.sin(Math.PI * p);
   const cx = a.x + (b.x - a.x) * p + Math.sin(frame / 95) * 22;
-  const cy = a.y + (b.y - a.y) * p + Math.cos(frame / 120) * 16;
-  const zoom = 1 + 0.035 * Math.sin(frame / 210) - 0.32 * s;
-  const rot = Math.sin(frame / 260) * 0.5 + dir * 5 * s * (i === 0 ? 0 : 1);
+  const cy = a.y + (b.y - a.y) * p + Math.cos(frame / 120) * 9;
+  const zoom = 1 + 0.02 * Math.sin(frame / 210) - 0.16 * s;
+  const rot = Math.sin(frame / 260) * 0.25 + dir * 2 * s * (i === 0 ? 0 : 1);
   return {cx, cy, zoom, rot, idx: i, blend: p};
 }
 
@@ -39,20 +39,20 @@ const BG: React.FC<{frame: number; cam: ReturnType<typeof camAt>}> = ({frame, ca
       <AbsoluteFill style={{background: `radial-gradient(1200px 800px at ${30 + Math.sin(frame / 300) * 15}% ${35 + Math.cos(frame / 260) * 12}%, ${pa}2e, transparent 70%)`, opacity: 1 - cam.blend}} />
       <AbsoluteFill style={{background: `radial-gradient(1200px 800px at ${70 + Math.cos(frame / 280) * 15}% ${65 + Math.sin(frame / 240) * 12}%, ${a}2e, transparent 70%)`, opacity: cam.blend}} />
       <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(120,150,255,0.09) 2px, transparent 2px), linear-gradient(90deg, rgba(120,150,255,0.09) 2px, transparent 2px)', backgroundSize: '120px 120px', backgroundPosition: `${gx}px ${gy}px`}} />
-      {SYMS.map((s, i) => {
+      {SYMS.slice(0, 5).map((s, i) => {
         const sp = 0.35 + (i % 5) * 0.18;
         const x = ((i * 337 + 80 - cam.cx * (0.06 + (i % 4) * 0.03)) % 2100 + 2100) % 2100 - 90;
         const y = (((i * 211) + 1200 - frame * sp * 1.2) % 1300 + 1300) % 1300 - 110;
         const size = 70 + (i % 4) * 36;
-        return <div key={i} style={{position: 'absolute', left: x, top: y, fontFamily: FONT, fontSize: size, color: a, opacity: 0.11, transform: `rotate(${Math.sin(frame / 80 + i) * 14}deg)`}}>{s}</div>;
+        return <div key={i} style={{position: 'absolute', left: x, top: y, fontFamily: FONT, fontSize: size, color: a, opacity: 0.06, transform: `rotate(${Math.sin(frame / 80 + i) * 14}deg)`}}>{s}</div>;
       })}
-      {[0, 1, 2, 3, 4].map((i) => {
+      {[0, 1].map((i) => {
         const sz = 110 + (i % 3) * 45;
         const x = ((i * 523 + 140 - cam.cx * (0.1 + (i % 3) * 0.04)) % 2200 + 2200) % 2200 - 140;
         const y = (((i * 331) + 1300 - frame * (0.7 + (i % 3) * 0.35)) % 1400 + 1400) % 1400 - 160;
-        return <Prop3D key={'p' + i} name={(['coin', 'dollar', 'arrow', 'coin', 'dollar'] as const)[i]} size={sz} x={x} y={y} f={frame} offset={i * 17} rot={Math.sin(frame / 90 + i) * 12} opacity={0.55} />;
+        return <Prop3D key={'p' + i} name={(['coin', 'dollar', 'arrow', 'coin', 'dollar'] as const)[i]} size={sz} x={x} y={y} f={frame} offset={i * 17} rot={Math.sin(frame / 90 + i) * 8} opacity={0.3} />;
       })}
-      {[0, 1, 2].map((i) => (
+      {[0].map((i) => (
         <div key={i} style={{position: 'absolute', left: 1500 - i * 700 - (cam.cx * 0.05) % 300, top: 120 + i * 300, width: 520 + i * 120, height: 520 + i * 120, borderRadius: '50%', border: `3px solid ${a}22`, transform: `rotate(${frame * (0.15 + i * 0.05)}deg) scale(${1 + Math.sin(frame / 90 + i) * 0.04})`}} />
       ))}
       <div style={{position: 'absolute', inset: 0, boxShadow: 'inset 0 0 300px rgba(0,0,0,0.65)'}} />
@@ -88,12 +88,12 @@ const Captions: React.FC<{frame: number; idx: number}> = ({frame, idx}) => {
   let ch = chunks.find((c) => t >= c.s - 0.05 && t < c.e + 0.25) ?? null;
   if (!ch) return null;
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 118, display: 'flex', justifyContent: 'center'}}>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 48, display: 'flex', justifyContent: 'center'}}>
       <div style={{display: 'flex', flexWrap: 'nowrap', whiteSpace: 'nowrap', gap: 26, padding: '14px 40px', maxWidth: 1800, background: 'rgba(5,8,22,0.82)', borderRadius: 28, border: `2px solid ${C.line}`}}>
         {ch.words.map((w, i) => {
           const active = t >= w.s && (i === ch.words.length - 1 || t < ch.words[i + 1].s);
           const done = t >= w.s;
-          return <span key={i} style={{fontFamily: FONT, fontSize: 58, color: active ? C.gold : done ? C.white : 'rgba(245,247,255,0.55)', transform: `scale(${active ? 1.07 : 1}) translateY(${active ? -3 : 0}px)`, display: 'inline-block', textTransform: 'uppercase'}}>{w.t}</span>;
+          return <span key={i} style={{fontFamily: FONT, fontSize: 54, color: active ? C.gold : done ? C.white : 'rgba(245,247,255,0.55)', transform: `scale(${active ? 1.07 : 1}) translateY(${active ? -3 : 0}px)`, display: 'inline-block', textTransform: 'uppercase'}}>{w.t}</span>;
         })}
       </div>
     </div>
@@ -141,7 +141,6 @@ export const Video: React.FC = () => {
       </div>
       <div style={{position: 'absolute', right: 40, top: 26, fontFamily: FONT2, fontWeight: 800, fontSize: 28, color: accent, letterSpacing: 3}}>{SRC[cam.idx] && `● ${SRC[cam.idx]}`}</div>
       <Captions frame={frame} idx={cam.idx} />
-      <Ticker frame={frame} color={accent} />
       <div style={{position: 'absolute', left: 0, bottom: 0, height: 10, width: `${(frame / total) * 100}%`, background: C.white}} />
     </AbsoluteFill>
   );

@@ -38,7 +38,6 @@ const HBars: React.FC<{f: number; id: string; chip: string; chipColor?: string; 
       })}
       {extra}
       {sticker ? <PopSticker name={sticker.name} size={sticker.size ?? 170} x={sticker.x} y={sticker.y} f={f} start={30} rot={8} /> : null}
-      <Prop3D name="coin" size={170} x={1780} y={140} f={f} start={16} />
       <Abs x={110} y={835}><Src f={f}>{src}</Src></Abs>
     </>
   );

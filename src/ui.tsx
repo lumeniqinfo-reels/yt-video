@@ -150,5 +150,5 @@ export const Prop3D: React.FC<{name: 'coin' | 'dollar' | 'arrow'; size: number; 
 /** faint placeholder frame so a layout never looks empty before its content pops in */
 export const Ghost: React.FC<{x: number; y: number; w: number; h: number; f: number; start?: number; r?: number}> = ({x, y, w, h, f, start = 10, r = 30}) => {
   const p = pop(f, start, 16, 90);
-  return <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: r, border: '2px dashed rgba(130,160,255,0.28)', background: 'rgba(16,24,52,0.35)', opacity: clamp01(p) * 0.9, transform: `scale(${0.96 + 0.04 * p})`}} />;
+  return <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: r, border: '2px solid rgba(130,160,255,0.14)', background: 'rgba(16,24,52,0.22)', opacity: clamp01(p) * 0.7, transform: `scale(${0.96 + 0.04 * p})`}} />;
 };

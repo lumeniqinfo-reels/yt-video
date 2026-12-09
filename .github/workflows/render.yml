@@ -6,6 +6,10 @@ on:
     paths:
       - 'trigger/render.txt'
 
+concurrency:
+  group: render-video
+  cancel-in-progress: true
+
 jobs:
   plan:
     runs-on: ubuntu-latest

@@ -42,3 +42,8 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - When all chunks are done the script itself concatenates and muxes -> `out/final.mp4` and writes `out/FINAL_REPORT.txt`.
 - GitHub render still BLOCKED on the repo URL from the user (workflow ready in `.github/workflows/render.yml`).
 - Remaining after final.mp4: ffprobe check, frame every ~10 s review, thumbnail via `npx remotion still src/index.ts Main out/thumb.png --frame=796`, deliver title/description.
+
+## UPDATE 3 (usage limit reached)
+- De-cluttered per user feedback: fewer stickers/props per scene, calmer background (no ticker, fewer symbols/rings), gentler camera, softer placeholders. Verified on stills.
+- Local render STOPPED (was old design). Cloud render re-triggered by pushing trigger/render.txt (workflow cancels the older queued run). Watch: https://github.com/lumeniqinfo-reels/yt-video/actions ; download artifact `final-video`.
+- TODO: confirm run #2 starts; if failed, read job error and fix; then verify final.mp4 (60 fps, ~520 s), check frames, thumbnail, title/description (Gallup Apr 28 2026, Pew Oct 14 2026, credit Google Noto animated emoji). Cron job 58b32347 is session-only.
