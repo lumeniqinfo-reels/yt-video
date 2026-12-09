@@ -1,0 +1,44 @@
+# Project state: "Why does everything feel so expensive?" (finance explainer, 8:40, 1080p60)
+
+Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`).
+
+## DONE
+- Research: Gallup (Apr 28 2026) + Pew (Oct 14 2026) numbers only. Script: `script.json` (26 scenes, ~1240 words).
+- Voiceover: edge-tts `en-US-AndrewNeural` -> `public/audio/sNN.mp3` + word timings `sNN.json` (`python tools/tts.py [forceIds]`).
+- Timeline: `python tools/timeline.py` -> `src/timeline.json` (31,228 frames @60fps = 520.5 s).
+- Audio mix: `python tools/mix.py` -> `out/audio.m4a` (-14.1 LUFS, 520.5 s). Voice + synthesized ambient bed, ducked.
+- Scenes: `src/scenes.tsx` (s01-s13) + `src/scenes2.tsx` (s14-s26); one continuous camera in `src/Video.tsx`; 31 animated Lottie stickers in `public/stickers`.
+- 3D: `tools/blender_props.py` renders coin/dollar/arrow loops (72 frames, 512px, transparent) into `public/props/<name>/f_0001..0072.png`. `Prop3D` component in `src/ui.tsx`.
+- All 137 cue phrases verified against narration; `npx tsc --noEmit -p .` clean.
+
+## BENCHMARKS (this PC: 2-core Celeron N4500, 7.7 GB, Intel UHD, no GPU)
+- Blender Eevee 512px prop: first frame ~76 s (shader compile), then ~5-6 s/frame. Full-1080p 3D for all 31k frames is NOT feasible (days), so Blender = hero props; Remotion = layout/charts/captions/camera.
+- Always pass an ABSOLUTE output path to Blender (relative paths silently write nowhere).
+
+## NEXT
+1. Confirm props rendered: `ls public/props/*/ | wc -l` should be 72 each (coin, dollar, arrow). Log: `out/blender-<name>.log`. Re-run just a missing one: `"<blender.exe>" -b -P tools/blender_props.py -- coin "$(pwd -W)/public/props/coin" 72 512 32`.
+2. Render stills to check layouts: `node tools/stills.mjs` (one per scene -> `out/stills/`; log `out/stills.log`) or pass frame list: `node tools/stills.mjs 120,3000`. Inspect for overlap / empty space; fix.
+3. Benchmark Remotion speed: render ~300 frames (`npx remotion render src/index.ts Main out/bench.mp4 --frames=0-299 --concurrency=2`), extrapolate (31,228 frames).
+4. Full render in ~3000-frame chunks (`--frames=a-b`, h264, `--crf=16`, `--pixel-format=yuv420p`), then ffmpeg concat + mux `out/audio.m4a` -> `out/final.mp4`.
+5. Verify with ffprobe (60 fps, 520.5 s), extract a frame every ~10 s and look at them, check caption sync late in the video.
+6. Deliver: video + thumbnail (`remotion still`) + title/description with sources (Gallup, Pew) and chapters; credit Google Noto animated emoji.
+
+## Notes
+- Do not `rm` globs (blocked by safety check); overwrite files instead.
+- Reinstall deps if `node_modules` missing: `npm install`.
+
+## UPDATE (latest)
+- 3D props DONE (coin/dollar/arrow). Converted to WebP -> `public/p3d/<name>/f_0001..0072.webp` (2.9 MB). Original PNGs moved to `out/props_png` (not in repo).
+- Fonts: switched to Montserrat via @remotion/google-fonts (portable to Linux/GitHub runners).
+- Remotion headless Chrome had a corrupt partial download; fixed with `npx remotion browser ensure` after clearing `node_modules/.remotion/chrome-headless-shell`.
+- User asked: "connect to this repo and render the video there" -> GitHub Actions render prepared: `.github/workflows/render.yml` (plan -> 18 parallel chunk jobs -> assemble with `assets/audio.m4a`). Local git repo initialised in this folder, NO commit/push yet.
+- BLOCKER: need the GitHub repo URL (and the user's OK to push; repo should be PUBLIC for free unlimited Actions minutes, private has a monthly minute cap). No `gh` CLI installed; push needs the user's git login. Then: add remote, commit (needs git user.name/email), push, run workflow (`workflow_dispatch`), download `final-video` artifact.
+- Layout check: `node tools/stills.mjs $(cat out/pick.txt)` -> `out/stills/*.png` (12 sample scenes). Review before the final render.
+- Local fallback render (slow, ~hours): `node tools/render_chunks.mjs 1800 2 > out/render.out 2>&1`.
+
+## UPDATE 2 (render launched)
+- Layout review done on 12 sample scenes; fixed hook title/sticker overlap, outro title size, captions (single-line, char-limited), S05 chart labels, added `Ghost` placeholders so no area is empty before items pop in.
+- LOCAL FULL RENDER STARTED: `node tools/render_chunks.mjs 1800 2 > out/render.out 2>&1` (background task b5zbxqrjs). Progress: `out/render.log` (one line per finished chunk, 18 chunks). Resumable: re-run the same command; finished chunks have `out/chunks/cNNN.mp4.done`.
+- When all chunks are done the script itself concatenates and muxes -> `out/final.mp4` and writes `out/FINAL_REPORT.txt`.
+- GitHub render still BLOCKED on the repo URL from the user (workflow ready in `.github/workflows/render.yml`).
+- Remaining after final.mp4: ffprobe check, frame every ~10 s review, thumbnail via `npx remotion still src/index.ts Main out/thumb.png --frame=796`, deliver title/description.

@@ -1,0 +1,6 @@
+node_modules/
+out/
+blender-portable/
+*.wav
+*.tmp
+assets_audio.tmp
