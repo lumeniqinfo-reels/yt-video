@@ -2,6 +2,9 @@ name: Render video
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'trigger/render.txt'
 
 jobs:
   plan:
@@ -40,7 +43,7 @@ jobs:
           TOTAL=$(node -p "require('./src/timeline.json').total")
           A=$((C*1800)); B=$(((C+1)*1800-1)); if [ $B -ge $TOTAL ]; then B=$((TOTAL-1)); fi
           mkdir -p out
-          npx remotion render src/index.ts Main out/c$(printf %03d $C).mp4 --frames=$A-$B --codec=h264 --crf=16 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --muted --concurrency=4 --timeout=180000
+          npx remotion render src/index.ts Main out/c$(printf %03d $C).mp4 --frames=$A-$B --codec=h264 --crf=16 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --muted --concurrency=2 --timeout=180000
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.chunk }}
