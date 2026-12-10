@@ -12,7 +12,7 @@ concurrency:
 
 env:
   CHUNK: 900
-  SAMPLES: 24
+  SAMPLES: 16
 
 jobs:
   plan:
@@ -56,17 +56,20 @@ jobs:
           TOTAL=$(node -p "require('./src/timeline.json').total")
           A=$((C*CHUNK)); B=$(((C+1)*CHUNK-1)); if [ $B -ge $TOTAL ]; then B=$((TOTAL-1)); fi
           mkdir -p public/w
-          timeout 285m blender -b -P tools/blender_world.py -- "$PWD/public/w" $A $B 2 1920 $SAMPLES CYCLES 2>&1 | tail -5 || true
+          timeout 285m blender -b -P tools/blender_world.py -- "$PWD/public/w" $A $((B+3)) 3 1280 $SAMPLES CYCLES 2>&1 | tail -5 || true
           python3 - "$A" "$B" <<'PY'
           import sys, os, shutil
-          a, b = int(sys.argv[1]), int(sys.argv[2])
+          a, b = int(sys.argv[1]), int(sys.argv[2]) + 3
+          fr = list(range(a, b + 3, 3))
+          paths = [f"public/w/w_{f:06d}.png" for f in fr]
           last = None
-          for f in range(a - a % 2, b + 2, 2):
-              p = f"public/w/w_{f:06d}.png"
-              if os.path.exists(p):
-                  last = p
-              elif last:
-                  shutil.copy(last, p)
+          for p in paths:
+              if os.path.exists(p): last = p
+              elif last: shutil.copy(last, p)
+          nxt = None
+          for p in reversed(paths):
+              if os.path.exists(p): nxt = p
+              elif nxt: shutil.copy(nxt, p)
           print("frames", len(os.listdir("public/w")))
           PY
       - name: Remotion composite

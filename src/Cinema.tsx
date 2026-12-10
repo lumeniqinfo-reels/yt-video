@@ -101,7 +101,12 @@ export const Video: React.FC = () => {
   const g = (frame * 37) % 300;
   return (
     <AbsoluteFill style={{background: '#02030a', overflow: 'hidden'}}>
-      {USE_3D && <Img src={staticFile(`w/w_${String(frame - (frame % 2)).padStart(6, '0')}.png`)} style={{position: 'absolute', inset: 0, width: 1920, height: 1080}} />}
+      {USE_3D && (
+        <>
+          <Img src={staticFile(`w/w_${String(frame - (frame % 3)).padStart(6, '0')}.png`)} style={{position: 'absolute', inset: 0, width: 1920, height: 1080}} />
+          {frame % 3 !== 0 && <Img src={staticFile(`w/w_${String(frame - (frame % 3) + 3).padStart(6, '0')}.png`)} style={{position: 'absolute', inset: 0, width: 1920, height: 1080, opacity: (frame % 3) / 3}} />}
+        </>
+      )}
       {near.map((i) => (
         <Layer key={i} i={i} frame={frame} />
       ))}

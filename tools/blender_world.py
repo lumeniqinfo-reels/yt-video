@@ -3,7 +3,7 @@ Usage: blender -b -P blender_world.py -- <outdir> <startFrame60> <endFrame60> [s
 Frames are numbered at 60 fps; step=2 renders every 2nd (30 fps 3D, duplicated by Remotion).
 Files: <outdir>/w_<frame60 padded 6>.png
 """
-import bpy, sys, math, os, json, random
+import bpy, sys, math, os, json, random, re
 
 argv = sys.argv[sys.argv.index('--') + 1:]
 OUT = argv[0]
@@ -403,8 +403,21 @@ def apply(f):
             o.scale = (s, s, s)
 
 
+_shots = open(os.path.join(HERE, '..', 'src', 'shots.ts'), encoding='utf-8').read()
+MODE = {m.group(1): m.group(2) for m in re.finditer(r"(\w+):\s*\{mode: '(\w+)'", _shots)}
+
+
+def needed(f):
+    for k in range(N):
+        if starts[k] - 45 <= f <= ends[k] + 45 and MODE.get(SCENES[k]['id'], '3d') != 'photo':
+            return True
+    return False
+
+
 os.makedirs(OUT, exist_ok=True)
 for f in range(F0, F1 + 1, STEP):
+    if not needed(f):
+        continue
     path = os.path.join(OUT, 'w_%06d.png' % f)
     if os.path.exists(path):
         continue

@@ -69,3 +69,6 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 
 ## UPDATE 9
 - Blender world: 43 stations, miniature town station for town*, textured dollar bills; audio rebuilt for 811.8 s (assets/audio.m4a). Launched render3d (trigger/render3d.txt, 900-frame chunks, Cycles 24 spp, gap-fill safety). Artifacts: final3d-video (1080p60) + small3d-video (720p). Public repo so Actions minutes free.
+
+## UPDATE 10
+- Render3D run #1 sat "Queued" >2 h and preview showed ~25 CPU-h per 1000 frames at 720p/24spp. Cut cost: Blender only for non-photo scenes (+45 frame margin), step 3 (20 fps 3D) with Remotion crossfade between frames, 1280x720, 16 spp. Re-triggered (r2); concurrency group cancels the queued run.
