@@ -68,6 +68,17 @@ def mat(name, col, metal=0.0, rough=0.4, emit=0.0, alpha=1.0, coat=0.0):
 GOLD = mat('gold', (1.0, 0.78, 0.30), 1.0, 0.22)
 FLOOR = mat('floor', (0.02, 0.025, 0.05), 0.6, 0.12)
 BILL = mat('bill', (0.15, 0.7, 0.35), 0.0, 0.5)
+_bp = os.path.join(HERE, '..', 'public', 'photos', 'bill.jpg')
+if os.path.exists(_bp):
+    _n = BILL.node_tree.nodes
+    _t = _n.new('ShaderNodeTexImage')
+    _t.image = bpy.data.images.load(os.path.abspath(_bp))
+    BILL.node_tree.links.new(_t.outputs['Color'], _n['Principled BSDF'].inputs['Base Color'])
+    _n['Principled BSDF'].inputs['Roughness'].default_value = 0.6
+BREAD = mat('bread', (0.62, 0.38, 0.14), 0.0, 0.75)
+WALL = mat('wall', (0.85, 0.8, 0.7), 0.0, 0.8)
+ROOF = mat('roof', (0.55, 0.12, 0.1), 0.0, 0.7)
+GROUND = mat('ground', (0.08, 0.2, 0.09), 0.0, 0.9)
 GLOW = [mat('glow%d' % i, c, 0.0, 0.3, emit=2.2) for i, c in enumerate(ACC)]
 BODY = [mat('body%d' % i, c, 0.3, 0.25, coat=0.6) for i, c in enumerate(ACC)]
 
@@ -169,7 +180,7 @@ def coin(loc, r=1.0, mt=GOLD):
 def build_station(i):
     x = i * SP
     a = i % len(ACC)
-    kind = i % 5
+    kind = 5 if SCENES[i]['id'].startswith('town') else i % 5
     # pedestal ring
     ring = add('primitive_torus_add', major_radius=7.5, minor_radius=0.08, location=(x, 2, 0.1), major_segments=96, minor_segments=12)
     ring.data.materials.append(GLOW[a])
@@ -201,12 +212,42 @@ def build_station(i):
     elif kind == 3:  # falling dollar bills
         for k in range(26):
             bl = add('primitive_cube_add', size=1, location=(x + rnd.uniform(-9, 9), rnd.uniform(-1, 8), rnd.uniform(0, 12)))
-            bl.scale = (0.9, 0.42, 0.02)
+            bl.scale = (1.5, 0.65, 0.02)
             bl.data.materials.append(BILL)
             animated.append((bl, 'fall', (rnd.random() * 20, rnd.uniform(-1, 1), x)))
         big = coin((x + 6, 0, 3.2), 2.0)
         big.rotation_euler = (math.radians(90), 0, 0)
         animated.append((big, 'spin', (i,)))
+    elif kind == 5:  # miniature town with a supermarket and bread
+        g = add('primitive_cube_add', size=1, location=(x, 3, -0.15))
+        g.scale = (18, 11, 0.3)
+        g.data.materials.append(GROUND)
+        bevel(g, 0.08, 2)
+        for hx in range(-3, 4):
+            for hy in range(2):
+                if hx == 0 and hy == 0:
+                    continue
+                hh = 1.0 + 0.4 * ((hx * 3 + hy) % 3)
+                w_ = add('primitive_cube_add', size=1, location=(x + hx * 2.3, 0.8 + hy * 4.4, hh / 2))
+                w_.scale = (1.5, 1.5, hh)
+                w_.data.materials.append(WALL)
+                bevel(w_, 0.04, 2)
+                r_ = add('primitive_cone_add', radius1=1.25, radius2=0, depth=0.9, vertices=4, location=(x + hx * 2.3, 0.8 + hy * 4.4, hh + 0.45))
+                r_.rotation_euler = (0, 0, math.radians(45))
+                r_.data.materials.append(ROOF)
+        sm = add('primitive_cube_add', size=1, location=(x, 0.8, 0.9))
+        sm.scale = (4.2, 2.6, 1.8)
+        sm.data.materials.append(WALL)
+        bevel(sm, 0.05, 2)
+        sg = add('primitive_cube_add', size=1, location=(x, -0.6, 1.6))
+        sg.scale = (3.6, 0.1, 0.5)
+        sg.data.materials.append(GLOW[2])
+        for k in range(20):
+            lf = add('primitive_uv_sphere_add', radius=0.22, location=(x - 4.5 + (k % 10) * 1.0, 6.5 + (k // 10) * 1.0, 0.25), segments=24, ring_count=12)
+            lf.scale = (1.5, 0.8, 0.8)
+            lf.data.materials.append(BREAD)
+            smooth(lf)
+            animated.append((lf, 'bobsmall', (k * 0.5,)))
     else:  # glass-ish columns + percentage discs
         for k in range(4):
             d = add('primitive_cylinder_add', radius=1.5, depth=1, vertices=64, location=(x - 6 + k * 4, 3.5, 0))
@@ -300,6 +341,14 @@ def cam_pose(f):
     return p, tg
 
 
+def idx_at(f):
+    i = 0
+    for k in range(N):
+        if f >= starts[k]:
+            i = k
+    return i
+
+
 def look_at(obj, tg):
     from mathutils import Vector
     d = Vector(tg) - obj.location
@@ -314,6 +363,7 @@ def apply(f):
     # dof focus
     from mathutils import Vector
     cam.data.dof.focus_distance = (Vector(tg) - Vector(p)).length
+    cam.data.dof.aperture_fstop = 1.6 if SCENES[idx_at(f)]['id'].startswith('town') else 4.0
     KEY.location = (p[0] + 4, p[1] - 2, 9)
     RIM.location = (p[0] - 4, 8, 6)
     CARDS[0].location = (p[0] - 12, p[1] + 6, 10); CARDS[0].rotation_euler = (math.radians(50), 0, math.radians(-30))
@@ -334,6 +384,8 @@ def apply(f):
             h = max(0.02, hgt * g)
             o.scale = (1.5, 1.5, h) if o.data.name.startswith('Cube') else (1, 1, h)
             o.location.z = h / 2
+        elif kind == 'bobsmall':
+            o.location.z = 0.25 + 0.06 * abs(math.sin(t * 2 + pr[0]))
         elif kind == 'bob':
             o.location.z = pr[1] + 0.3 * math.sin(t * 1.6 + pr[0])
         elif kind == 'orbit':

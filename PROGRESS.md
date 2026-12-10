@@ -66,3 +66,6 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - 21 real photos (Wikimedia Commons, licences in film/credits.md) -> public/photos/*.jpg. Skill installed: .agents/skills/cinematic-film (used only for fetch_commons).
 - New Remotion composition src/Cinema.tsx + src/shots.ts (photo / 3d / both modes, Ken Burns, grain, letterbox). Old scenes*.tsx/Video.tsx unused.
 - TODO: Blender world must follow new 43 scenes (it reads timeline.json; add 'town' miniature station + photoreal bill texture), re-run sound.py/mix.py for new timeline (assets/audio.m4a must be rebuilt), trigger render3d via trigger/render3d.txt. Blender preview run (blender_preview.yml) result not yet seen.
+
+## UPDATE 9
+- Blender world: 43 stations, miniature town station for town*, textured dollar bills; audio rebuilt for 811.8 s (assets/audio.m4a). Launched render3d (trigger/render3d.txt, 900-frame chunks, Cycles 24 spp, gap-fill safety). Artifacts: final3d-video (1080p60) + small3d-video (720p). Public repo so Actions minutes free.

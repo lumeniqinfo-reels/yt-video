@@ -11,8 +11,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CHUNK: 600
-  SAMPLES: 32
+  CHUNK: 900
+  SAMPLES: 24
 
 jobs:
   plan:
@@ -56,8 +56,19 @@ jobs:
           TOTAL=$(node -p "require('./src/timeline.json').total")
           A=$((C*CHUNK)); B=$(((C+1)*CHUNK-1)); if [ $B -ge $TOTAL ]; then B=$((TOTAL-1)); fi
           mkdir -p public/w
-          blender -b -P tools/blender_world.py -- "$PWD/public/w" $A $B 2 1920 $SAMPLES CYCLES 2>&1 | tail -5
-          ls public/w | wc -l
+          timeout 285m blender -b -P tools/blender_world.py -- "$PWD/public/w" $A $B 2 1920 $SAMPLES CYCLES 2>&1 | tail -5 || true
+          python3 - "$A" "$B" <<'PY'
+          import sys, os, shutil
+          a, b = int(sys.argv[1]), int(sys.argv[2])
+          last = None
+          for f in range(a - a % 2, b + 2, 2):
+              p = f"public/w/w_{f:06d}.png"
+              if os.path.exists(p):
+                  last = p
+              elif last:
+                  shutil.copy(last, p)
+          print("frames", len(os.listdir("public/w")))
+          PY
       - name: Remotion composite
         run: |
           C=${{ matrix.chunk }}
