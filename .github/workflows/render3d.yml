@@ -11,8 +11,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CHUNK: 900
-  SAMPLES: 16
+  CHUNK: 450
+  SAMPLES: 40
 
 jobs:
   plan:
@@ -28,7 +28,7 @@ jobs:
   render:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -56,11 +56,11 @@ jobs:
           TOTAL=$(node -p "require('./src/timeline.json').total")
           A=$((C*CHUNK)); B=$(((C+1)*CHUNK-1)); if [ $B -ge $TOTAL ]; then B=$((TOTAL-1)); fi
           mkdir -p public/w
-          timeout 285m blender -b -P tools/blender_world.py -- "$PWD/public/w" $A $((B+3)) 3 1280 $SAMPLES CYCLES 2>&1 | tail -5 || true
+          timeout 320m blender -b -P tools/blender_world.py -- "$PWD/public/w" $A $((B+2)) 2 1920 $SAMPLES CYCLES 2>&1 | tail -5 || true
           python3 - "$A" "$B" <<'PY'
           import sys, os, shutil
-          a, b = int(sys.argv[1]), int(sys.argv[2]) + 3
-          fr = list(range(a, b + 3, 3))
+          a, b = int(sys.argv[1]), int(sys.argv[2]) + 2
+          fr = list(range(a, b + 2, 2))
           paths = [f"public/w/w_{f:06d}.png" for f in fr]
           last = None
           for p in paths:

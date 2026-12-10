@@ -72,3 +72,6 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 
 ## UPDATE 10
 - Render3D run #1 sat "Queued" >2 h and preview showed ~25 CPU-h per 1000 frames at 720p/24spp. Cut cost: Blender only for non-photo scenes (+45 frame margin), step 3 (20 fps 3D) with Remotion crossfade between frames, 1280x720, 16 spp. Re-triggered (r2); concurrency group cancels the queued run.
+
+## UPDATE 11
+- User: NO quality compromise. Reverted to 1080p, 30fps 3D (step 2), 40 spp Cycles+denoise, 450-frame chunks (~109 jobs, 20 concurrent). Kept only the lossless saving: no Blender frames for photo-only scenes. Expect ~15-20 h wall time.
