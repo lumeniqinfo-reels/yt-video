@@ -47,3 +47,9 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - De-cluttered per user feedback: fewer stickers/props per scene, calmer background (no ticker, fewer symbols/rings), gentler camera, softer placeholders. Verified on stills.
 - Local render STOPPED (was old design). Cloud render re-triggered by pushing trigger/render.txt (workflow cancels the older queued run). Watch: https://github.com/lumeniqinfo-reels/yt-video/actions ; download artifact `final-video`.
 - TODO: confirm run #2 starts; if failed, read job error and fix; then verify final.mp4 (60 fps, ~520 s), check frames, thumbnail, title/description (Gallup Apr 28 2026, Pew Oct 14 2026, credit Google Noto animated emoji). Cron job 58b32347 is session-only.
+
+## UPDATE 4
+- Cloud run #2 state unknown to me (private repo, no gh CLI). Local fallback render of the de-cluttered design restarted (resumable; `out/render.log`). Stop it once the cloud `final-video` artifact is confirmed good.
+
+## UPDATE 5
+- Cloud runs 1-2: all render jobs OK; only assemble failed in 0s (ffmpeg missing on runner). Fixed by apt-installing ffmpeg; re-triggered as run 3.
