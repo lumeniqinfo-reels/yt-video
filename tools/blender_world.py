@@ -100,7 +100,7 @@ nt.links.new(tc.outputs['Generated'], sp.inputs['Vector'])
 nt.links.new(sp.outputs['Z'], mr.inputs['Value'])
 nt.links.new(mr.outputs['Result'], cr.inputs['Fac'])
 nt.links.new(cr.outputs['Color'], bg.inputs['Color'])
-bg.inputs['Strength'].default_value = 1.0
+bg.inputs['Strength'].default_value = 0.55
 
 
 def add(op, **kw):
@@ -150,13 +150,13 @@ CARDS = []
 for k in range(3):
     bpy.ops.mesh.primitive_plane_add(size=1)
     cd = bpy.context.object
-    cd.scale = (14, 6, 1)
+    cd.scale = (10, 4, 1)
     m = bpy.data.materials.new('card%d' % k)
     m.use_nodes = True
     nn = m.node_tree.nodes
     nn.clear()
     em = nn.new('ShaderNodeEmission')
-    em.inputs['Strength'].default_value = 9.0
+    em.inputs['Strength'].default_value = 3.0
     em.inputs['Color'].default_value = (1.0, 0.93, 0.8, 1) if k < 2 else (0.5, 0.7, 1.0, 1)
     ou = nn.new('ShaderNodeOutputMaterial')
     m.node_tree.links.new(em.outputs[0], ou.inputs[0])
