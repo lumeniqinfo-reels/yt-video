@@ -1,5 +1,5 @@
 import React, {useMemo} from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, getInputProps, staticFile, useCurrentFrame} from 'remotion';
 import tl from './timeline.json';
 import {C, FONT, FONT2, FPS, Prop3D, clamp01, ease} from './ui';
 import {SCENES} from './scenes';
@@ -113,6 +113,8 @@ const Ticker: React.FC<{frame: number; color: string}> = ({frame, color}) => {
   );
 };
 
+const USE_3D = !!(getInputProps() as {bg?: boolean}).bg;
+
 export const Video: React.FC = () => {
   const frame = useCurrentFrame();
   const cam = camAt(frame);
@@ -122,9 +124,16 @@ export const Video: React.FC = () => {
   const sc = scenes[cam.idx];
   return (
     <AbsoluteFill style={{background: C.bg, overflow: 'hidden'}}>
-      <BG frame={frame} cam={cam} />
+      {USE_3D ? (
+        <>
+          <Img src={staticFile(`w/w_${String(frame - (frame % 2)).padStart(6, '0')}.png`)} style={{position: 'absolute', inset: 0, width: 1920, height: 1080}} />
+          <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,10,0.55) 100%)'}} />
+        </>
+      ) : (
+        <BG frame={frame} cam={cam} />
+      )}
       {/* world: one continuous camera */}
-      <div style={{position: 'absolute', left: 960, top: 540, width: 0, height: 0, transform: `scale(${cam.zoom}) rotate(${cam.rot}deg) translate(${-cam.cx}px, ${-cam.cy}px)`}}>
+      <div style={{position: 'absolute', left: 960, top: 540, width: 0, height: 0, transform: `scale(${cam.zoom}) rotate(${USE_3D ? 0 : cam.rot}deg) translate(${-cam.cx}px, ${-cam.cy}px)`}}>
         {visible.map((i) => {
           const S = SCENES[scenes[i].id];
           return (

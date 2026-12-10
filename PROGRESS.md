@@ -56,3 +56,7 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 
 ## UPDATE 6
 - Local render crashed (browser closed, chunk 2) and was ~0.16 fps (~50 h total) -> abandoned. Cloud render (run 3, ffmpeg fix) is the only path. Waiting for user to download `final-video` artifact.
+
+## UPDATE 7 (Blender rebuild)
+- User wants full Blender 3D + music + SFX (too basic/boring). Repo made public. New: tools/blender_world.py (continuous 3D camera through 26 stations, step 2 = 30fps 3D), tools/sound.py (+mix.py) music/SFX -> assets/audio.m4a, Video.tsx uses public/w frames when props bg=true, workflow render3d.yml (600-frame chunks, trigger/render3d.txt), blender_preview.yml (7 sample frames).
+- NEXT: view blender-preview artifact for look/timing, tune, then trigger render3d.
