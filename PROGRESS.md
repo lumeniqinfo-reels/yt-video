@@ -53,3 +53,6 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 
 ## UPDATE 5
 - Cloud runs 1-2: all render jobs OK; only assemble failed in 0s (ffmpeg missing on runner). Fixed by apt-installing ffmpeg; re-triggered as run 3.
+
+## UPDATE 6
+- Local render crashed (browser closed, chunk 2) and was ~0.16 fps (~50 h total) -> abandoned. Cloud render (run 3, ffmpeg fix) is the only path. Waiting for user to download `final-video` artifact.

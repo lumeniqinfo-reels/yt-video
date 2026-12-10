@@ -1,0 +1,42 @@
+name: Compress video
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'trigger/compress.txt'
+
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Find latest successful render run
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -ex
+          id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow render.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-video
+          run-id: ${{ steps.find.outputs.id }}
+          github-token: ${{ github.token }}
+          path: src
+      - name: Make small 720p60 copy
+        run: |
+          set -ex
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls -la src
+          ffmpeg -y -i src/final.mp4 -vf scale=1280:720 -c:v libx264 -preset fast -crf 26 -r 60 -c:a aac -b:a 160k -movflags +faststart small.mp4
+          ls -la small.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small-video
+          path: small.mp4
+          compression-level: 0
+          retention-days: 14
