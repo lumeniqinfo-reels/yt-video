@@ -60,3 +60,9 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 ## UPDATE 7 (Blender rebuild)
 - User wants full Blender 3D + music + SFX (too basic/boring). Repo made public. New: tools/blender_world.py (continuous 3D camera through 26 stations, step 2 = 30fps 3D), tools/sound.py (+mix.py) music/SFX -> assets/audio.m4a, Video.tsx uses public/w frames when props bg=true, workflow render3d.yml (600-frame chunks, trigger/render3d.txt), blender_preview.yml (7 sample frames).
 - NEXT: view blender-preview artifact for look/timing, tune, then trigger render3d.
+
+## UPDATE 8 (NEW TOPIC: "If Governments Can Print Money...")
+- Replaced script.json (old in script_v1.json): 43 scenes, 13.5 min (48,706 frames @60fps). Voice done (edge-tts), timeline rebuilt.
+- 21 real photos (Wikimedia Commons, licences in film/credits.md) -> public/photos/*.jpg. Skill installed: .agents/skills/cinematic-film (used only for fetch_commons).
+- New Remotion composition src/Cinema.tsx + src/shots.ts (photo / 3d / both modes, Ken Burns, grain, letterbox). Old scenes*.tsx/Video.tsx unused.
+- TODO: Blender world must follow new 43 scenes (it reads timeline.json; add 'town' miniature station + photoreal bill texture), re-run sound.py/mix.py for new timeline (assets/audio.m4a must be rebuilt), trigger render3d via trigger/render3d.txt. Blender preview run (blender_preview.yml) result not yet seen.
