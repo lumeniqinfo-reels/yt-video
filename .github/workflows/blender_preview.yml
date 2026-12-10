@@ -1,0 +1,32 @@
+name: Blender preview
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'trigger/blender_preview.txt'
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          set -ex
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 xz-utils
+          curl -L -o b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          tar xf b.tar.xz
+          echo "$PWD/blender-4.2.3-linux-x64" >> "$GITHUB_PATH"
+      - name: Render sample frames
+        run: |
+          set -ex
+          for f in 300 3500 9000 14000 20000 27000 30900; do
+            blender -b -P tools/blender_world.py -- "$PWD/wprev" $f $f 2 1280 24 CYCLES 2>&1 | tail -3
+          done
+          ls -la wprev
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-preview
+          path: wprev
+          retention-days: 7
