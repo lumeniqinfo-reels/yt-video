@@ -7,8 +7,8 @@ on:
       - 'trigger/render3d.txt'
 
 concurrency:
-  group: render3d
-  cancel-in-progress: true
+  group: render3d-b
+  cancel-in-progress: false
 
 env:
   CHUNK: 450

@@ -76,3 +76,4 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 ## UPDATE 11
 - User: NO quality compromise. Reverted to 1080p, 30fps 3D (step 2), 40 spp Cycles+denoise, 450-frame chunks (~109 jobs, 20 concurrent). Kept only the lossless saving: no Blender frames for photo-only scenes. Expect ~15-20 h wall time.
 - Preview frames reviewed: look OK; fixed white reflection blobs (card strength 9->3), darker sky; re-triggered (r4).
+- Run #4 queued 10h without starting; re-triggered r5 with new concurrency group render3d-b (no cancel). User should cancel #4.
