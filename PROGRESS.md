@@ -77,3 +77,5 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - User: NO quality compromise. Reverted to 1080p, 30fps 3D (step 2), 40 spp Cycles+denoise, 450-frame chunks (~109 jobs, 20 concurrent). Kept only the lossless saving: no Blender frames for photo-only scenes. Expect ~15-20 h wall time.
 - Preview frames reviewed: look OK; fixed white reflection blobs (card strength 9->3), darker sky; re-triggered (r4).
 - Run #4 queued 10h without starting; re-triggered r5 with new concurrency group render3d-b (no cancel). User should cancel #4.
+- Run 48730838338 (render3d #5): 105 chunks OK, 5 failed at Install Blender (29,37,39,56,101) -> user to click Re-run failed jobs; then assemble makes final3d-video/small3d-video.
+- Finish3D workflow: renders chunks 29,37,39,56,101 + assembles with old run 48730838338 artifacts (final3d-video-v2/small3d-video-v2). Old artifacts expire ~3 days after Dec 11.
