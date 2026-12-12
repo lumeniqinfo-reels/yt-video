@@ -1,5 +1,5 @@
 import json, subprocess, time, urllib.request
-SHA = "c0ab04b"
+SHA = "TOWNSHA"
 def get(u): return json.load(urllib.request.urlopen(u))
 B = "https://api.github.com/repos/lumeniqinfo-reels/yt-video/actions/"
 rid = None
@@ -16,7 +16,7 @@ while True:
                 if r["conclusion"] != "success": print("FAILED", flush=True); break
                 p = ".github/workflows/assemble3d.yml"
                 s = open(p, encoding="utf-8").read()
-                s = s.replace("48974824549", "48974824549 " + str(rid))
+                s = s.replace("49011674358", "49011674358 " + str(rid))
                 open(p, "w", encoding="utf-8", newline="\n").write(s)
                 open("trigger/assemble3d.txt", "w").write("a" + str(rid) + "\n")
                 import os; os.environ["GIT_TERMINAL_PROMPT"] = "0"

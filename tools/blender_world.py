@@ -77,6 +77,8 @@ if os.path.exists(_bp):
     _n['Principled BSDF'].inputs['Roughness'].default_value = 0.6
 BREAD = mat('bread', (0.62, 0.38, 0.14), 0.0, 0.75)
 WALL = mat('wall', (0.85, 0.8, 0.7), 0.0, 0.8)
+SMKT = mat('smkt', (0.05, 0.16, 0.42), 0.0, 0.55)
+SIGN = mat('sign', (1.0, 0.85, 0.35), 0.0, 0.4, emit=1.1)
 ROOF = mat('roof', (0.55, 0.12, 0.1), 0.0, 0.7)
 GROUND = mat('ground', (0.08, 0.2, 0.09), 0.0, 0.9)
 GLOW = [mat('glow%d' % i, c, 0.0, 0.3, emit=2.2) for i, c in enumerate(ACC)]
@@ -237,11 +239,11 @@ def build_station(i):
                 r_.data.materials.append(ROOF)
         sm = add('primitive_cube_add', size=1, location=(x, 0.8, 0.9))
         sm.scale = (4.2, 2.6, 1.8)
-        sm.data.materials.append(WALL)
+        sm.data.materials.append(SMKT)
         bevel(sm, 0.05, 2)
         sg = add('primitive_cube_add', size=1, location=(x, -0.6, 1.6))
         sg.scale = (3.6, 0.1, 0.5)
-        sg.data.materials.append(GLOW[2])
+        sg.data.materials.append(SIGN)
         for k in range(20):
             lf = add('primitive_uv_sphere_add', radius=0.22, location=(x - 4.5 + (k % 10) * 1.0, 6.5 + (k // 10) * 1.0, 0.25), segments=24, ring_count=12)
             lf.scale = (1.5, 0.8, 0.8)
