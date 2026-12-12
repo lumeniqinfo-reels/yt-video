@@ -80,3 +80,4 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - Run 48730838338 (render3d #5): 105 chunks OK, 5 failed at Install Blender (29,37,39,56,101) -> user to click Re-run failed jobs; then assemble makes final3d-video/small3d-video.
 - Finish3D workflow: renders chunks 29,37,39,56,101 + assembles with old run 48730838338 artifacts (final3d-video-v2/small3d-video-v2). Old artifacts expire ~3 days after Dec 11.
 - Re-run-all by user wiped many chunk artifacts (only 48 left). finish3d now renders ALL missing chunks (see matrix) and assembles with surviving old artifacts.
+- Finish run 48900449411 ended; chunks 7,21,49,56,62 still missing -> finish3d f3 renders them (robust installer) then assembles.
