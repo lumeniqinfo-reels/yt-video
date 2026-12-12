@@ -82,3 +82,5 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - Re-run-all by user wiped many chunk artifacts (only 48 left). finish3d now renders ALL missing chunks (see matrix) and assembles with surviving old artifacts.
 - Finish run 48900449411 ended; chunks 7,21,49,56,62 still missing -> finish3d f3 renders them (robust installer) then assembles.
 - Chunk 49 (photo-only, no Blender frames) failed at Remotion: fixed with black fallback PNG + remotion retry in finish3d.yml (pushed, no trigger). After run 48960867462 ends: set matrix to failed/missing chunks, bump trigger/finish3d.txt.
+- g1: finish3d now renders only [49,62] (group finish3d-c, no cancel). assemble3d.yml (trigger/assemble3d.txt) pulls chunks from runs 48730838338, 48900449411, 48960867462 + NEED to add the g1 run id + run 48960867462's finished chunks (7,21,56). Trigger assemble after all done.
+- g1 run id 48968450383 (chunks 49,62). Assemble must also download from 48968450383.
