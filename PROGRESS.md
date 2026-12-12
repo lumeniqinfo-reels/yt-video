@@ -86,3 +86,4 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - g1 run id 48968450383 (chunks 49,62). Assemble must also download from 48968450383.
 - ROOT CAUSE of chunk 49/62 failures: my robust-installer edit deleted the 'npm ci' step in finish3d.yml (npx remotion: could not determine executable). Fixed in g8; run 48960867462 (chunks 7,21,56) is doomed - ignore. g8 renders [7,21,49,56,62]. Then trigger assemble3d with run ids 48730838338,48900449411 + the g8 run.
 - g8 run 48974824549 all 5 chunks OK. assemble3d triggered (h1) using runs 48730838338,48900449411,48974824549 -> artifacts final3d-video-v2 / small3d-video-v2.
+- assemble3d download: chunk3d-76 from run 48730838338 returns HTTP 500 persistently (corrupt) -> re-rendering chunk 76 via finish3d i1; then add that run id to assemble3d.yml (dl_chunks list; later artifact overwrites earlier) and trigger assemble3d.

@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        chunk: [7, 21, 49, 56, 62]
+        chunk: [76]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
