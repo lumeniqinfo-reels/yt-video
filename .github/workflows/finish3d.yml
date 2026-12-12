@@ -74,7 +74,8 @@ jobs:
           A=$((C*CHUNK)); B=$(((C+1)*CHUNK-1)); if [ $B -ge $TOTAL ]; then B=$((TOTAL-1)); fi
           mkdir -p out
           set +e
-          for t in 1 2 3; do npx remotion render src/index.ts Main out/c$(printf %03d $C).mp4 --props='{"bg":true}' --frames=$A-$B --codec=h264 --crf=15 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --muted --concurrency=2 --timeout=180000 > out/r$t.log 2>&1 && break; echo "::error::try $t: $(grep -v '^Rendered\|^Bundling\|^Copying' out/r$t.log | tail -12 | tr tr '\012 '~' | cut -c1-900)"; sleep 20; done
+          for t in 1 2 3; do npx remotion render src/index.ts Main out/c$(printf %03d $C).mp4 --props='{"bg":true}' --frames=$A-$B --codec=h264 --crf=15 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --muted --concurrency=2 --timeout=180000 > out/r$t.log 2>&1 && break; echo "::error::try $t: $(grep -v '^Rendered\|^Bundling\|^Copying' out/r$t.log | tail -12 | tr '
+' '~' | cut -c1-900)"; sleep 20; done
           test -s out/c$(printf %03d $C).mp4
       - uses: actions/upload-artifact@v4
         with:
