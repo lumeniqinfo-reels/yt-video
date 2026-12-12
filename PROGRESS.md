@@ -85,3 +85,4 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - g1: finish3d now renders only [49,62] (group finish3d-c, no cancel). assemble3d.yml (trigger/assemble3d.txt) pulls chunks from runs 48730838338, 48900449411, 48960867462 + NEED to add the g1 run id + run 48960867462's finished chunks (7,21,56). Trigger assemble after all done.
 - g1 run id 48968450383 (chunks 49,62). Assemble must also download from 48968450383.
 - ROOT CAUSE of chunk 49/62 failures: my robust-installer edit deleted the 'npm ci' step in finish3d.yml (npx remotion: could not determine executable). Fixed in g8; run 48960867462 (chunks 7,21,56) is doomed - ignore. g8 renders [7,21,49,56,62]. Then trigger assemble3d with run ids 48730838338,48900449411 + the g8 run.
+- g8 run 48974824549 all 5 chunks OK. assemble3d triggered (h1) using runs 48730838338,48900449411,48974824549 -> artifacts final3d-video-v2 / small3d-video-v2.
