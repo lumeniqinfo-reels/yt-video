@@ -1,4 +1,4 @@
-import json, os, sys, urllib.request, zipfile, io
+import json, os, sys, time, urllib.request, zipfile, io
 repo, token = sys.argv[1], os.environ["GH_TOKEN"]
 runs = sys.argv[2:]
 os.makedirs("chunks", exist_ok=True)
@@ -26,11 +26,16 @@ for run in runs:
     for a in d["artifacts"]:
         if not a["name"].startswith("chunk3d") or a["expired"]:
             continue
-        try:
-            data = fetch_zip(f"https://api.github.com/repos/{repo}/actions/artifacts/{a['id']}/zip")
-            zipfile.ZipFile(io.BytesIO(data)).extractall("chunks")
-            n += 1
-        except Exception as e:
-            print("::error::artifact failed", a["name"], e)
+        for attempt in range(5):
+            try:
+                data = fetch_zip(f"https://api.github.com/repos/{repo}/actions/artifacts/{a['id']}/zip")
+                zipfile.ZipFile(io.BytesIO(data)).extractall("chunks")
+                n += 1
+                break
+            except Exception as e:
+                print("retry", a["name"], attempt, e)
+                time.sleep(10)
+        else:
+            print("::error::artifact failed", a["name"])
 print("downloaded", n, "files in chunks:", len(os.listdir("chunks")))
 sys.exit(0 if len(os.listdir("chunks")) >= 109 else 1)
