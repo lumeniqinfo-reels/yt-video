@@ -18,27 +18,30 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: chunk3d-*
-          merge-multiple: true
-          path: chunks
-          run-id: 48730838338
-          github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: chunk3d-*
-          merge-multiple: true
-          path: chunks
-          run-id: 48900449411
-          github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: chunk3d-*
-          merge-multiple: true
-          path: chunks
-          run-id: 48974824549
-          github-token: ${{ github.token }}
+      - name: Download chunks from earlier runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          mkdir -p chunks dl
+          for RUN in 48730838338 48900449411 48974824549; do
+            curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/runs/$RUN/artifacts?per_page=100" > dl/list_$RUN.json
+            python3 - "$RUN" <<'PY'
+          import json, sys
+          d = json.load(open(f"dl/list_{sys.argv[1]}.json"))
+          if "artifacts" not in d: print("::error::list failed " + str(d)[:300])
+          with open(f"dl/ids_{sys.argv[1]}.txt", "w") as f:
+              for a in d.get("artifacts", []):
+                  if a["name"].startswith("chunk3d") and not a["expired"]: f.write(f"{a['id']} {a['name']}
+")
+          PY
+            while read ID NAME; do
+              curl -sSL -H "Authorization: Bearer $GH_TOKEN" -o dl/$NAME.zip "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/$ID/zip" || echo "::error::download $NAME failed"
+              unzip -q -o dl/$NAME.zip -d chunks || echo "::error::unzip $NAME failed: $(head -c 200 dl/$NAME.zip)"
+            done < dl/ids_$RUN.txt
+          done
+          ls chunks | wc -l
+          test "$(ls chunks | wc -l)" -ge 109
       - name: Join chunks and add audio
         run: |
           set -ex
