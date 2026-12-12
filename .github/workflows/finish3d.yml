@@ -90,6 +90,13 @@ jobs:
           pattern: chunk3d-*
           merge-multiple: true
           path: chunks
+          run-id: 48900449411
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk3d-*
+          merge-multiple: true
+          path: chunks
       - name: Join chunks and add audio
         run: |
           set -ex
