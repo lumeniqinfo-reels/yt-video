@@ -33,7 +33,7 @@ jobs:
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames:format=duration,size -of default=nw=1 final.mp4 | tee report.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: final3d-video-v3
+          name: final3d-video-v4
           path: |
             final.mp4
             report.txt
@@ -41,7 +41,7 @@ jobs:
           compression-level: 0
       - uses: actions/upload-artifact@v4
         with:
-          name: small3d-video-v3
+          name: small3d-video-v4
           path: small.mp4
           retention-days: 14
           compression-level: 0

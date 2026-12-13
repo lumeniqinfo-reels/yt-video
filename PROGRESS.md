@@ -92,3 +92,5 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - REVIEW (small3d-video-v2): 1280x720, 60fps, 48706 frames, 811.77s, AAC audio OK. 15 frames checked: 3D coins/bars/orb, photo scenes, captions all fine. Flaw: town scenes (~3:00-3:40 range) supermarket is a blown-out white glow blob. Optional fix = re-render town chunks. Thumbnail out/thumb2.png, text out/description.md.
 - v3 plan: town scenes (chunks 20-33) re-rendered with dark-blue supermarket (SMKT) + softer sign; assemble3d -> final3d-video-v3/small3d-video-v3 via tools/auto_assemble.py.
 - town chunks run 49027150033 OK; assemble3d triggered manually (-> v3 artifacts).
+- Colab T4 (lumeniq) test 2026-12-14: town frame 10600 ~52s render (+~4min first-time startup). Too slow for full renders vs GitHub parallel. Supermarket now blue but SIGN glow still too strong (also in v3). Optional: lower SIGN emit 1.1 -> 0.2 and re-render chunks 20-33 on GitHub.
+- t2: town chunks 20-33 re-rendering with matte red sign (verified on T4). assemble via tools/auto_assemble.py <sha> -> v4 artifacts.
