@@ -93,7 +93,7 @@ if os.path.exists(_bp):
 BREAD = mat('bread', (0.62, 0.38, 0.14), 0.0, 0.75)
 WALL = mat('wall', (0.85, 0.8, 0.7), 0.0, 0.8)
 SMKT = mat('smkt', (0.05, 0.16, 0.42), 0.0, 0.55)
-SIGN = mat('sign', (1.0, 0.85, 0.35), 0.0, 0.4, emit=1.1)
+SIGN = mat('sign', (0.55, 0.06, 0.04), 0.0, 0.8)
 ROOF = mat('roof', (0.55, 0.12, 0.1), 0.0, 0.7)
 GROUND = mat('ground', (0.08, 0.2, 0.09), 0.0, 0.9)
 GLOW = [mat('glow%d' % i, c, 0.0, 0.3, emit=2.2) for i, c in enumerate(ACC)]
