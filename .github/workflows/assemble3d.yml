@@ -21,7 +21,7 @@ jobs:
       - name: Download chunks from earlier runs
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/dl_chunks.py ${{ github.repository }} 48730838338 48900449411 48974824549 49011674358 49027150033
+        run: python3 tools/dl_chunks.py ${{ github.repository }} 48730838338 48900449411 48974824549 49011674358 49027150033 49027150033
       - name: Join chunks and add audio
         run: |
           set -ex
