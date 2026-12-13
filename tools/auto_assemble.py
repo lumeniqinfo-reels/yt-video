@@ -1,5 +1,5 @@
 import json, subprocess, time, urllib.request
-SHA = "TOWNSHA"
+SHA = "3f43e8d"
 def get(u): return json.load(urllib.request.urlopen(u))
 B = "https://api.github.com/repos/lumeniqinfo-reels/yt-video/actions/"
 rid = None

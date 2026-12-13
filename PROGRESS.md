@@ -91,3 +91,4 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - Thumbnail out/thumb2.png (1280x720) and out/description.md ready. Waiting for user to download small3d-video-v2 from run 49012725578.
 - REVIEW (small3d-video-v2): 1280x720, 60fps, 48706 frames, 811.77s, AAC audio OK. 15 frames checked: 3D coins/bars/orb, photo scenes, captions all fine. Flaw: town scenes (~3:00-3:40 range) supermarket is a blown-out white glow blob. Optional fix = re-render town chunks. Thumbnail out/thumb2.png, text out/description.md.
 - v3 plan: town scenes (chunks 20-33) re-rendered with dark-blue supermarket (SMKT) + softer sign; assemble3d -> final3d-video-v3/small3d-video-v3 via tools/auto_assemble.py.
+- town chunks run 49027150033 OK; assemble3d triggered manually (-> v3 artifacts).
