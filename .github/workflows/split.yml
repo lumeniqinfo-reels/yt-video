@@ -1,0 +1,110 @@
+name: Split v4 into parts
+on:
+  push:
+    paths: [trigger/split.txt]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch finished v4 and split
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -ex
+          gh run download 49231925784 -R ${{ github.repository }} -n final3d-video-v4 -D v4
+          mkdir parts
+          split -b 95M -d -a 2 v4/final.mp4 parts/final.mp4.part
+          (cd v4 && sha256sum final.mp4) > parts/SHA256.txt
+          ls -l parts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-checksum
+          path: parts/SHA256.txt
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-00
+          path: parts/final.mp4.part00
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-01
+          path: parts/final.mp4.part01
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-02
+          path: parts/final.mp4.part02
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-03
+          path: parts/final.mp4.part03
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-04
+          path: parts/final.mp4.part04
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-05
+          path: parts/final.mp4.part05
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-06
+          path: parts/final.mp4.part06
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-07
+          path: parts/final.mp4.part07
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-08
+          path: parts/final.mp4.part08
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-09
+          path: parts/final.mp4.part09
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-10
+          path: parts/final.mp4.part10
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-part-11
+          path: parts/final.mp4.part11
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
