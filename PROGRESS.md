@@ -94,3 +94,6 @@ Folder: this `video/` directory. Remotion 4.0.290 + Blender 5.3.1 (installed at 
 - town chunks run 49027150033 OK; assemble3d triggered manually (-> v3 artifacts).
 - Colab T4 (lumeniq) test 2026-12-14: town frame 10600 ~52s render (+~4min first-time startup). Too slow for full renders vs GitHub parallel. Supermarket now blue but SIGN glow still too strong (also in v3). Optional: lower SIGN emit 1.1 -> 0.2 and re-render chunks 20-33 on GitHub.
 - t2: town chunks 20-33 re-rendering with matte red sign (verified on T4). assemble via tools/auto_assemble.py <sha> -> v4 artifacts.
+- v4 assembled (run 49231925784), downloading to Downloads; will unzip to final-video/ and verify (out/v4/sheet.jpg).
+- 2026-12-14 16:54: v4 done on GitHub (run 49231925784). Chrome downloads keep stalling (slow connection). Waiting on user: stable network, or OK for temporary public release + curl resume.
+- 2026-12-15 00:14: v4 download stalled at 488 MB since 20:52. Removed the obsolete 20-minute auto-check (cron 58b32347). Next: user switches network / resumes, or OKs temporary release.
